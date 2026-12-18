@@ -1,15 +1,12 @@
 # ESE — Fencing Hit Detector (Politecnico di Torino)
 
-Stato: libreria simboli e progetto Capture pronti, calcoli e simulazione PSpice fatti.
+Stato: libreria simboli, progetto OrCAD, datasheet e risultati di simulazione pronti.
 Prossimo passo: schematico multi-pagina in OrCAD Capture (Step 5), poi footprint in
 OrCAD X PCB Editor e netlist (Step 6).
 
 ## Cosa c'e' nelle cartelle
 
 - `ORCAD_LABORATORIES/` — il workspace OrCAD (usare cosi' com'e'):
-  - `tools/capture_bridge.tcl` — bridge Tcl di Capture (socket 127.0.0.1:47800)
-  - `tools/capFenceBridgeInit.tcl` — autoload del bridge: copiare in
-    `C:\Cadence\OrCADX_26.1\tools\capture\tclscripts\capAutoLoad\` e riavviare Capture
   - `workspace/libraries/symbols/FENCING_LIB.OLB` — libreria simboli unica (18 componenti)
   - `workspace/libraries/symbols/TEMPLATES.OLB` — libreria template di Cadence
   - `workspace/libraries/footprints/` — footprint (`.dra` / `.psm` / `.pad`) dei lab + aggiunti
@@ -17,14 +14,11 @@ OrCAD X PCB Editor e netlist (Step 6).
   - `workspace/projects/fencinghitdetector/` — progetto Capture: `FENCINGHITDETECTOR.DSN`,
     `fencinghitdetector.opj`, `FENCINGHITDETECTOR.png`, `fencinghitdetector_output/`
 - `datasheets/` — i 26 datasheet PDF dei componenti
-- `scripts/` — calcoli in Python: `afe_design.py`, `power_budget.py`, `calcola_tutto.py`
-- `assets/` — `ina333_stencil.fsm` (stencil WSON-8 per Presto), `SOT23-5.stp`,
-  `EC-classification-ENGLISH-200316.png`
-- `work/pspice/sim/` — simulazione PSpice del front-end: `afe_30V.cir`, `afe_50V.cir`,
-  `gen_afe_cir.py`, `parse_out.py`, `report_afe.py`, `ina333.lib`, `opax333.lib`, `bav99.lib`,
-  `risultati_afe.txt`, figure `fig_*.png`
-- `_tools/` — automazione Capture: `capture_client.py` (client del bridge Tcl) e `tcl/`
-  (`merge_all_in_one.tcl`, `build_symbols.tcl`, `probe_design.tcl`, ...)
+- `assets/` — `ina333_stencil.fsm` (stencil WSON-8 per Presto), `SOT23-5.stp`
+- `work/pspice/sim/` — simulazione PSpice del front-end (Step 4): netlist `afe_30V.cir` e
+  `afe_50V.cir`, modelli `ina333.lib` / `opax333.lib` / `bav99.lib`, numeri in
+  `risultati_afe.txt`, figure `fig_*.png` (ingressi e uscita per i colpi da 30 V e 50 V,
+  recupero del bias)
 
 ## Per aprire il progetto
 
@@ -35,7 +29,6 @@ OrCAD X PCB Editor e netlist (Step 6).
 2. OrCAD X PCB Editor: `File > New > Footprint`, poi
    `Edit > Preferences > Libraries > Directories & Paths`: aggiungere come prima voce
    `.../ORCAD_LABORATORIES/workspace/libraries/footprints` in `psmpath Items` e `padpath Items`.
-3. Bridge Tcl: `python _tools\capture_client.py --status` (deve rispondere `OK:listening on 127.0.0.1:47800`).
 
 ## Note per lo schematico (Step 5) e i footprint (Step 6)
 

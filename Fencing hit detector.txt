@@ -1,7 +1,0 @@
-This project detects impacts on a small fencing target. A piezoelectric or force sensor generates a pulse that is
-conditioned and acquired by the TI CC2640. The firmware applies a short dead time to prevent one impact from
-being counted multiple times and classifies the relative impact strength.
-An LED and buzzer confirm every valid hit.
-Through Bluetooth Low Energy, the app displays hit count and relative intensity.
-The PCB must include input protection for piezoelectric voltage peaks, signal conditioning, output drivers and test
-points. Mechanical mounting should protect the electronics from direct impact.

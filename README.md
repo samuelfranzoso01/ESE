@@ -6,6 +6,7 @@ OrCAD X PCB Editor e netlist (Step 6).
 
 ## Cosa c'e' nelle cartelle
 
+- `components.md` — elenco conciso di tutti i componenti (MPN + cosa sono, in inglese)
 - `ORCAD_LABORATORIES/` — il workspace OrCAD (usare cosi' com'e'):
   - `workspace/libraries/symbols/FENCING_LIB.OLB` — libreria simboli unica (18 componenti)
   - `workspace/libraries/symbols/TEMPLATES.OLB` — libreria template di Cadence
